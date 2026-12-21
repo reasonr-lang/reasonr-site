@@ -1,0 +1,60 @@
+# The documentation's path (01-getting-started/path.md) walked on a clean
+# machine: a release's tools, a project from the template, the model on
+# memory, its checks, the model on the platform's image with PostgreSQL,
+# every part's checks. reasonr-release dispatches it once a release is
+# published; by hand, any version.
+name: path
+
+on:
+  repository_dispatch:
+    types: [release]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "the release, e.g. v0.8.0"
+        required: true
+
+jobs:
+  path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ github.event.client_payload.version || inputs.version }}
+    steps:
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.4"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26.13.1"
+      - name: 1. the tools
+        run: go install github.com/reasonr-lang/reasonr-compiler/cmd/reasonr@$VERSION
+      - name: 2. a project from the template
+        run: |
+          cd "$RUNNER_TEMP"
+          reasonr new acme
+          make -C acme tools
+      - name: 3. the model on memory
+        working-directory: ${{ runner.temp }}/acme
+        run: |
+          make dev > "$RUNNER_TEMP/dev.log" 2>&1 &
+          for i in $(seq 120); do curl -fsS http://localhost:8080/ui/Desk/ > /dev/null && break; sleep 1; done
+          curl -fsS http://localhost:8080/ui/Desk/ > /dev/null || { cat "$RUNNER_TEMP/dev.log"; exit 1; }
+          kill %1
+      - name: 4. the model's checks
+        working-directory: ${{ runner.temp }}/acme/model
+        run: |
+          reasonr fmt --check src
+          reasonr check
+          reasonr test --driver memory,api --coverage transitions,model
+      - name: 5. on PostgreSQL in Docker
+        working-directory: ${{ runner.temp }}/acme/model
+        run: |
+          printf 'src: src\nplatform:\n  image: acme-engine:dev\n  build: ../platform\n' > reasonr.yaml
+          reasonr dev > "$RUNNER_TEMP/dev-pg.log" 2>&1 &
+          for i in $(seq 900); do curl -fsS http://localhost:8080/ui/Desk/ > /dev/null && break; sleep 1; done
+          curl -fsS http://localhost:8080/ui/Desk/ > /dev/null || { cat "$RUNNER_TEMP/dev-pg.log"; exit 1; }
+          kill %1
+      - name: 6. every part checked
+        working-directory: ${{ runner.temp }}/acme
+        run: make check
