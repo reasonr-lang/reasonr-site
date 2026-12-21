@@ -1,0 +1,67 @@
+# The site at reasonr.dev (compiler plan 0063): built from the
+# documentation's repository at a ref (a release's tag; main by default) and
+# deployed to GitHub Pages. A release starts it with its tag.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      docs:
+        description: "The ref of reasonr-docs to build: a release's tag, vX.Y.Z"
+        required: false
+        default: main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: site
+      - uses: actions/checkout@v7
+        with:
+          repository: tycheg/reasonr-docs
+          ref: ${{ inputs.docs || 'main' }}
+          path: reasonr-docs
+      - uses: actions/checkout@v7
+        with:
+          repository: tycheg/reasonr-compiler
+          sparse-checkout: vscode/syntaxes
+          path: reasonr-compiler
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: the pages, the search, the landing page
+        working-directory: site
+        env:
+          DOCS: ../reasonr-docs
+          GRAMMAR: ../reasonr-compiler/vscode/syntaxes/reasonr.tmLanguage.json
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

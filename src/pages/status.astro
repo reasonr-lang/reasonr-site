@@ -1,0 +1,42 @@
+---
+// The repositories' status (compiler plan 0061): each one's badges from
+// the JSON its CI writes to this repository's branch status.
+const owner = 'reasonr-lang'
+const repos = ['reasonr-compiler', 'reasonr-engine', 'reasonr-stateless', 'reasonr-postgres', 'reasonr-mongodb', 'reasonr-kafka', 'reasonr-clickhouse',
+  'reasonr-vault', 'reasonr-deploy', 'reasonr-dist', 'reasonr-web', 'reasonr-mobile', 'reasonr-auth', 'reasonr-training', 'reasonr-docs', 'reasonr-skills', 'pilot-model']
+const raw = (r: string, f: string) => `https://raw.githubusercontent.com/${owner}/reasonr-site/status/${r}/${f}`
+const badge = (r: string, f: string) => `https://img.shields.io/endpoint?url=${encodeURIComponent(raw(r, f))}`
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReasonR status</title>
+    <style>
+      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c2024; background: #fff; }
+      @media (prefers-color-scheme: dark) { body { color: #e8eaed; background: #111316; } a { color: #7aa2ff; } }
+      main { max-width: 1040px; margin: 0 auto; padding: 24px 16px; }
+      table { border-collapse: collapse; width: 100%; } td, th { padding: 6px 8px; text-align: left; border-bottom: 1px solid #8884; }
+      .wrap { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="/">ReasonR</a> · <a href="/docs/">Documentation</a></p>
+      <h1>The repositories</h1>
+      <div class="wrap">
+        <table>
+          <tr><th>Repository</th><th>CI</th><th>Coverage</th><th>Tests</th></tr>
+          {repos.map((r) => (
+            <tr>
+              <td><a href={`https://github.com/${owner}/${r}`}>{r}</a></td>
+              <td><img alt="CI" src={`https://github.com/${owner}/${r}/actions/workflows/ci.yml/badge.svg`} /></td>
+              <td><img alt="coverage" src={badge(r, 'coverage.json')} /></td>
+              <td><img alt="tests" src={badge(r, 'tests.json')} /></td>
+            </tr>
+          ))}
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

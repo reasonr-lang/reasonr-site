@@ -1,0 +1,17 @@
+{
+  "name": "reasonr-site",
+  "private": true,
+  "type": "module",
+  "description": "reasonr.dev: the landing page and the portal of the ReasonR documentation",
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "astro preview",
+    "test": "node --test scripts/"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3"
+  }
+}
