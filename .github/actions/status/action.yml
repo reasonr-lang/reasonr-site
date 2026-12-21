@@ -1,0 +1,64 @@
+# The status of a repository for its badges (compiler plan 0061, C3): its
+# numbers written by cmd/status and pushed to this repository's branch
+# status with the release's GitHub App token. Without the token (a fork's
+# pull request, an organization without the App's secrets) the numbers are
+# only printed.
+name: status
+description: Write a repository's coverage and tests as shields.io endpoint JSON to reasonr-site's branch status
+inputs:
+  repo:
+    description: The repository's name
+    required: true
+  go:
+    description: A Go coverage profile
+    default: ""
+  ts:
+    description: A JavaScript coverage summary (coverage-summary.json)
+    default: ""
+  tests:
+    description: The tests' results (go test -json, or a Vitest or Jest JSON report)
+    default: ""
+  target:
+    description: The coverage target, percent
+    default: "80"
+  app-id:
+    description: The release's GitHub App id
+    default: ""
+  app-key:
+    description: The release's GitHub App private key
+    default: ""
+runs:
+  using: composite
+  steps:
+    - id: token
+      if: inputs.app-key != ''
+      uses: actions/create-github-app-token@v3
+      with:
+        app-id: ${{ inputs.app-id }}
+        private-key: ${{ inputs.app-key }}
+        owner: reasonr-lang
+        repositories: reasonr-site
+    - shell: bash
+      env:
+        TOKEN: ${{ steps.token.outputs.token }}
+      run: |
+        set -e
+        work="$RUNNER_TEMP/status"
+        rm -rf "$work"
+        if [ -n "$TOKEN" ]; then
+          git clone -q --depth 1 --branch status "https://x-access-token:$TOKEN@github.com/reasonr-lang/reasonr-site" "$work" 2>/dev/null ||
+            { git init -q -b status "$work"; git -C "$work" remote add origin "https://x-access-token:$TOKEN@github.com/reasonr-lang/reasonr-site"; }
+        else
+          mkdir -p "$work"
+        fi
+        args=(-repo "${{ inputs.repo }}" -target "${{ inputs.target }}" -out "$work")
+        [ -n "${{ inputs.go }}" ] && args+=(-go "${{ inputs.go }}")
+        [ -n "${{ inputs.ts }}" ] && args+=(-ts "${{ inputs.ts }}")
+        [ -n "${{ inputs.tests }}" ] && args+=(-tests "${{ inputs.tests }}")
+        go run github.com/reasonr-lang/reasonr-site/cmd/status@main "${args[@]}"
+        if [ -n "$TOKEN" ]; then
+          cd "$work"
+          git add -A
+          git -c user.name="reasonr-release[bot]" -c user.email="reasonr-release[bot]@users.noreply.github.com" commit -q -m "${{ inputs.repo }} at ${GITHUB_SHA::7}" || exit 0
+          git push -q origin HEAD:status
+        fi
