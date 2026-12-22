@@ -6,6 +6,7 @@ import starlight from '@astrojs/starlight'
 import fs from 'node:fs'
 
 const grammar = JSON.parse(fs.readFileSync('./src/reasonr.tmLanguage.json', 'utf8'))
+const sidebar = JSON.parse(fs.readFileSync('./src/sidebar.json', 'utf8'))
 
 export default defineConfig({
   site: 'https://reasonr.dev',
@@ -17,16 +18,8 @@ export default defineConfig({
       expressiveCode: {
         shiki: { langs: [{ ...grammar, name: 'reasonr', aliases: ['rr'] }] },
       },
-      sidebar: [
-        { label: 'Getting started', items: [{ autogenerate: { directory: 'docs/getting-started' } }] },
-        { label: 'The language', items: [{ autogenerate: { directory: 'docs/language' } }] },
-        { label: 'The engine', items: [{ autogenerate: { directory: 'docs/engine' } }] },
-        { label: 'The tools', items: [{ autogenerate: { directory: 'docs/tools' } }] },
-        { label: 'The modules', items: [{ autogenerate: { directory: 'docs/modules' } }] },
-        { label: 'The specification', collapsed: true, items: [{ autogenerate: { directory: 'docs/specification' } }] },
-        { label: 'Why', collapsed: true, items: [{ autogenerate: { directory: 'docs/why' } }] },
-        { label: 'The guide', collapsed: true, items: [{ autogenerate: { directory: 'docs/guide' } }] },
-      ],
+      // The menu repeats the contents of each part: scripts/sidebar.mjs, written by sync-docs.
+      sidebar,
     }),
   ],
 })

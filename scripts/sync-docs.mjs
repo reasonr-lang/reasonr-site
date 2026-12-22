@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { contentFile, rewriteLinks, titleOf } from './portal.mjs'
+import { sidebar } from './sidebar.mjs'
 
 const docs = process.env.DOCS ?? '../reasonr-docs'
 const grammar = process.env.GRAMMAR ?? '../reasonr-compiler/vscode/syntaxes/reasonr.tmLanguage.json'
@@ -38,4 +39,6 @@ for (const page of pages) {
 }
 fs.mkdirSync('src', { recursive: true })
 fs.copyFileSync(grammar, 'src/reasonr.tmLanguage.json')
+// The menu repeats the contents of each part (scripts/sidebar.mjs).
+fs.writeFileSync('src/sidebar.json', JSON.stringify(sidebar(docs, pages), null, 2) + '\n')
 console.log(`${pages.length} pages from ${docs}`)
