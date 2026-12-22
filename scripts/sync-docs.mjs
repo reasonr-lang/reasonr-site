@@ -8,7 +8,7 @@ import { contentFile, rewriteLinks, titleOf } from './portal.mjs'
 
 const docs = process.env.DOCS ?? '../reasonr-docs'
 const grammar = process.env.GRAMMAR ?? '../reasonr-compiler/vscode/syntaxes/reasonr.tmLanguage.json'
-const repo = process.env.DOCS_REPO ?? 'https://github.com/tycheg/reasonr-docs'
+const repo = process.env.DOCS_REPO ?? 'https://github.com/reasonr-lang/reasonr-docs'
 const out = 'src/content/docs/docs'
 const skip = new Set(['.git', '.deps', 'node_modules', 'cmd', 'internal', 'examples', 'evals', '.github', 'testdata'])
 

@@ -31,12 +31,12 @@ jobs:
           path: site
       - uses: actions/checkout@v7
         with:
-          repository: tycheg/reasonr-docs
+          repository: reasonr-lang/reasonr-docs
           ref: ${{ inputs.docs || 'main' }}
           path: reasonr-docs
       - uses: actions/checkout@v7
         with:
-          repository: tycheg/reasonr-compiler
+          repository: reasonr-lang/reasonr-compiler
           sparse-checkout: vscode/syntaxes
           path: reasonr-compiler
       - uses: actions/setup-node@v6
