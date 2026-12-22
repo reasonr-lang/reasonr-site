@@ -4,6 +4,7 @@
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import fs from 'node:fs'
+import { beacon } from './src/analytics.mjs'
 
 const grammar = JSON.parse(fs.readFileSync('./src/reasonr.tmLanguage.json', 'utf8'))
 const sidebar = JSON.parse(fs.readFileSync('./src/sidebar.json', 'utf8'))
@@ -20,6 +21,8 @@ export default defineConfig({
       },
       // The menu repeats the contents of each part: scripts/sidebar.mjs, written by sync-docs.
       sidebar,
+      // Cloudflare Web Analytics on every page of the portal (src/analytics.mjs).
+      head: beacon ? [{ tag: 'script', attrs: beacon }] : [],
     }),
   ],
 })

@@ -6,6 +6,7 @@ const repos = ['reasonr-compiler', 'reasonr-engine', 'reasonr-stateless', 'reaso
   'reasonr-vault', 'reasonr-deploy', 'reasonr-dist', 'reasonr-web', 'reasonr-mobile', 'reasonr-auth', 'reasonr-training', 'reasonr-docs', 'reasonr-skills', 'pilot-model']
 const raw = (r: string, f: string) => `https://raw.githubusercontent.com/${owner}/reasonr-site/status/${r}/${f}`
 const badge = (r: string, f: string) => `https://img.shields.io/endpoint?url=${encodeURIComponent(raw(r, f))}`
+import { beacon } from '../analytics.mjs'
 ---
 <html lang="en">
   <head>
@@ -19,6 +20,7 @@ const badge = (r: string, f: string) => `https://img.shields.io/endpoint?url=${e
       table { border-collapse: collapse; width: 100%; } td, th { padding: 6px 8px; text-align: left; border-bottom: 1px solid #8884; }
       .wrap { overflow-x: auto; }
     </style>
+    {beacon && <script is:inline {...beacon}></script>}
   </head>
   <body>
     <main>

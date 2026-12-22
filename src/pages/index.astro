@@ -35,6 +35,7 @@ const gives = [
   ['Agents', 'The model is small and checked, so an agent writes it well: the compiler explains every message, the engine serves the model to agents over MCP.'],
 ]
 const repos = ['reasonr-compiler', 'reasonr-engine', 'reasonr-web', 'reasonr-mobile', 'reasonr-docs', 'pilot-model']
+import { beacon } from '../analytics.mjs'
 ---
 <html lang="en">
   <head>
@@ -64,6 +65,7 @@ const repos = ['reasonr-compiler', 'reasonr-engine', 'reasonr-web', 'reasonr-mob
       .repos a { margin-right: 16px; color: var(--accent); }
       footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
     </style>
+    {beacon && <script is:inline {...beacon}></script>}
   </head>
   <body>
     <main>
