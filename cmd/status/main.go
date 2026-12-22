@@ -8,6 +8,9 @@
 //	status -repo reasonr-engine -go cover.out -tests test.json [-ts coverage-summary.json]
 //	       [-model model.json] [-target 80] [-base status/reasonr-engine/summary.json]
 //	       [-diff changes.diff] -out status
+//
+// A product's model alone: -model and -tests are reasonrd test's report,
+// and the coverage is the model's.
 package main
 
 import (
@@ -85,6 +88,11 @@ func main() {
 			fail(err)
 		}
 		s.Model = &pct
+		// A model alone, with no Go or TypeScript of its own (a product's
+		// model): its coverage is the model's.
+		if *goProfile == "" && *ts == "" {
+			s.Coverage = pct
+		}
 	}
 	if *tests != "" {
 		n, failed, err := readTests(*tests)
@@ -314,6 +322,35 @@ func readTests(path string) (int, []string, error) {
 			}
 		}
 		return js.NumTotalTests, failed, nil
+	}
+	// reasonrd test --format json: each model's tests, an extension's as
+	// well, by their names.
+	var rr struct {
+		Models []struct {
+			Extension string `json:"extension"`
+			Tests     []struct {
+				Name   string `json:"name"`
+				Passed bool   `json:"passed"`
+			} `json:"tests"`
+		} `json:"models"`
+	}
+	if json.Unmarshal(raw, &rr) == nil && len(rr.Models) > 0 {
+		n := 0
+		var failed []string
+		for _, m := range rr.Models {
+			for _, t := range m.Tests {
+				n++
+				if !t.Passed {
+					name := t.Name
+					if m.Extension != "" {
+						name = m.Extension + ": " + name
+					}
+					failed = append(failed, name)
+				}
+			}
+		}
+		sort.Strings(failed)
+		return n, failed, nil
 	}
 	n := 0
 	var failed []string

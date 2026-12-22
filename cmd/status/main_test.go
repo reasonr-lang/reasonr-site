@@ -44,6 +44,12 @@ func TestNumbers(t *testing.T) {
 	if err != nil || n != 2 || len(failed) != 1 || failed[0] != "p.TestB" {
 		t.Errorf("tests %d %v %v", n, failed, err)
 	}
+	report := filepath.Join(dir, "model.json")
+	os.WriteFile(report, []byte(`{"version":1,"models":[{"module":"src","tests":[{"name":"A","passed":true},{"name":"B","passed":false}]},{"module":"src","extension":"lonestar","tests":[{"name":"A","passed":true},{"name":"B","passed":false}]}]}`), 0o644)
+	n, failed, err = readTests(report)
+	if err != nil || n != 4 || len(failed) != 2 || failed[0] != "B" || failed[1] != "lonestar: B" {
+		t.Errorf("reasonrd's tests %d %v %v", n, failed, err)
+	}
 	if color(81, 80) != "brightgreen" || color(75, 80) != "yellow" || color(60, 80) != "red" {
 		t.Error("colours")
 	}
