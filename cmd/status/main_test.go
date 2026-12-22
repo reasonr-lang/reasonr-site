@@ -48,3 +48,27 @@ func TestNumbers(t *testing.T) {
 		t.Error("colours")
 	}
 }
+
+// TestReadModel: the model's coverage from a JSON with total or from
+// reasonrd's report, the lowest of its models; a report without it is an
+// error.
+func TestReadModel(t *testing.T) {
+	dir := t.TempDir()
+	for body, want := range map[string]float64{
+		`{"total": 91.5}`: 91.5,
+		`{"version":1,"models":[{"module":"src","coverage":{"total":80.4}},{"module":"src","extension":"lonestar","coverage":{"total":79.9}}]}`: 79.9,
+	} {
+		f := filepath.Join(dir, "model.json")
+		if err := os.WriteFile(f, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if got, err := readModel(f); err != nil || got != want {
+			t.Errorf("%s: %v %v", body, got, err)
+		}
+	}
+	f := filepath.Join(dir, "none.json")
+	os.WriteFile(f, []byte(`{"version":1,"models":[{"module":"src"}]}`), 0o644)
+	if _, err := readModel(f); err == nil {
+		t.Error("a report without coverage")
+	}
+}

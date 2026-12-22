@@ -253,16 +253,39 @@ func readTS(path string) (float64, error) {
 	return s.Total.Statements.Pct, nil
 }
 
-// readModel reads the model's coverage: a JSON with total (percent).
+// readModel reads the model's coverage: a JSON with total (percent), or
+// the report of reasonrd test --coverage transitions,model,branches
+// --format json, whose models each have coverage.total — the lowest of
+// them (the base model and each extension) is the model's.
 func readModel(path string) (float64, error) {
 	var s struct {
-		Total float64 `json:"total"`
+		Total  *float64 `json:"total"`
+		Models []struct {
+			Coverage *struct {
+				Total float64 `json:"total"`
+			} `json:"coverage"`
+		} `json:"models"`
 	}
 	raw, err := os.ReadFile(path)
 	if err != nil {
 		return 0, err
 	}
-	return s.Total, json.Unmarshal(raw, &s)
+	if err := json.Unmarshal(raw, &s); err != nil {
+		return 0, fmt.Errorf("%s: %w", path, err)
+	}
+	if s.Total != nil {
+		return *s.Total, nil
+	}
+	low, found := 0.0, false
+	for _, m := range s.Models {
+		if m.Coverage != nil && (!found || m.Coverage.Total < low) {
+			low, found = m.Coverage.Total, true
+		}
+	}
+	if !found {
+		return 0, fmt.Errorf("%s: no model's coverage (reasonrd test --coverage transitions,model,branches --format json)", path)
+	}
+	return low, nil
 }
 
 // readTests counts the tests of go test -json, or of a Vitest or Jest JSON

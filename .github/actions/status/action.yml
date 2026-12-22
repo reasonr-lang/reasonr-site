@@ -18,6 +18,9 @@ inputs:
   tests:
     description: The tests' results (go test -json, or a Vitest or Jest JSON report)
     default: ""
+  model:
+    description: The model's coverage (reasonrd test --coverage transitions,model,branches --format json)
+    default: ""
   target:
     description: The coverage target, percent
     default: "80"
@@ -55,6 +58,7 @@ runs:
         [ -n "${{ inputs.go }}" ] && args+=(-go "${{ inputs.go }}")
         [ -n "${{ inputs.ts }}" ] && args+=(-ts "${{ inputs.ts }}")
         [ -n "${{ inputs.tests }}" ] && args+=(-tests "${{ inputs.tests }}")
+        [ -n "${{ inputs.model }}" ] && args+=(-model "${{ inputs.model }}")
         go run github.com/reasonr-lang/reasonr-site/cmd/status@main "${args[@]}"
         if [ -n "$TOKEN" ]; then
           cd "$work"
