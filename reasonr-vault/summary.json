@@ -1,0 +1,10 @@
+{
+  "repo": "reasonr-vault",
+  "commit": "53e9454d883d0ba94c8c25e1834db9b3257bf0fd",
+  "coverage": 85.3,
+  "target": 80,
+  "packages": {
+    "github.com/reasonr-lang/reasonr-vault/src": 85.3
+  },
+  "tests": 4
+}
