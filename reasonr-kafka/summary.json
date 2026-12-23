@@ -1,0 +1,10 @@
+{
+  "repo": "reasonr-kafka",
+  "commit": "c6b43db9065c9d74c884b1fcded0b53eae801b50",
+  "coverage": 87.8,
+  "target": 80,
+  "packages": {
+    "github.com/reasonr-lang/reasonr-kafka/src": 87.8
+  },
+  "tests": 8
+}
