@@ -1,0 +1,16 @@
+{
+  "repo": "reasonr-deploy",
+  "commit": "96b521e5e7fd9355f50b4b8853ae18c659e97764",
+  "coverage": 80.9,
+  "target": 80,
+  "packages": {
+    "github.com/reasonr-lang/reasonr-deploy/cmd/reasonr-deploy": 68.3,
+    "github.com/reasonr-lang/reasonr-deploy/internal/check": 73.4,
+    "github.com/reasonr-lang/reasonr-deploy/internal/env": 93,
+    "github.com/reasonr-lang/reasonr-deploy/internal/needs": 86.2,
+    "github.com/reasonr-lang/reasonr-deploy/internal/probe": 90.9,
+    "github.com/reasonr-lang/reasonr-deploy/internal/render": 82.5,
+    "github.com/reasonr-lang/reasonr-deploy/internal/restore": 81.6
+  },
+  "tests": 39
+}
