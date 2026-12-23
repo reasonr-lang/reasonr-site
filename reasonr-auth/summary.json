@@ -1,0 +1,14 @@
+{
+  "repo": "reasonr-auth",
+  "commit": "d7efe314bd7688d2a5f589a748404c5b05da8148",
+  "coverage": 88.6,
+  "target": 80,
+  "packages": {
+    "github.com/reasonr-lang/reasonr-auth/cmd/reasonr-auth": 90.7,
+    "github.com/reasonr-lang/reasonr-auth/identity": 89.4,
+    "github.com/reasonr-lang/reasonr-auth/keycloak": 87.1,
+    "github.com/reasonr-lang/reasonr-auth/keycloak/keycloaktest": 89
+  },
+  "model": 86.5,
+  "tests": 13
+}
