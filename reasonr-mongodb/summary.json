@@ -1,0 +1,10 @@
+{
+  "repo": "reasonr-mongodb",
+  "commit": "286325647c1ac771b44ee3d5192ae822d6be3c48",
+  "coverage": 81.3,
+  "target": 80,
+  "packages": {
+    "github.com/reasonr-lang/reasonr-mongodb/src": 81.3
+  },
+  "tests": 6
+}
