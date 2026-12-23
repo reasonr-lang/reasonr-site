@@ -1,0 +1,10 @@
+{
+  "repo": "reasonr-stateless",
+  "commit": "79a027210ef63bb6965506deed15b0e00b79c4f1",
+  "coverage": 83,
+  "target": 80,
+  "packages": {
+    "github.com/reasonr-lang/reasonr-stateless/src": 83
+  },
+  "tests": 6
+}
