@@ -64,5 +64,11 @@ runs:
           cd "$work"
           git add -A
           git -c user.name="reasonr-release[bot]" -c user.email="reasonr-release[bot]@users.noreply.github.com" commit -q -m "${{ inputs.repo }} at ${GITHUB_SHA::7}" || exit 0
-          git push -q origin HEAD:status
+          # The repositories' CI write their own directories at once: a
+          # push the branch moved under is taken again on top of it.
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:status && exit 0
+            git pull -q --rebase origin status
+          done
+          exit 1
         fi
