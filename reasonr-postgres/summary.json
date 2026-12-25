@@ -1,10 +1,10 @@
 {
   "repo": "reasonr-postgres",
-  "commit": "f45c325e07b51e95151b3ee171bc148c60fc9189",
-  "coverage": 80.9,
+  "commit": "c75cc79c9889c69f485ed088f512ee00af369480",
+  "coverage": 81,
   "target": 80,
   "packages": {
-    "github.com/reasonr-lang/reasonr-postgres/src": 80.9
+    "github.com/reasonr-lang/reasonr-postgres/src": 81
   },
   "tests": 23
 }
