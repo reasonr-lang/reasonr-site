@@ -1,8 +1,8 @@
 {
   "repo": "pilot-model",
-  "commit": "99725f52393c8c06ce2b0380f95b237618d09fa3",
-  "coverage": 0,
+  "commit": "e871350b0a31a10f44c4bc9758e142f35f6edb95",
+  "coverage": 90.1,
   "target": 90,
   "model": 90.1,
-  "tests": 0
+  "tests": 1996
 }
