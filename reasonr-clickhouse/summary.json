@@ -1,10 +1,10 @@
 {
   "repo": "reasonr-clickhouse",
-  "commit": "5ba4865bb2ea8c72d2b70d9f412fc07686cebdd5",
-  "coverage": 81.6,
+  "commit": "3a041acb6fa41ddd7262d0d2031aaff3012a6f9f",
+  "coverage": 81.7,
   "target": 80,
   "packages": {
-    "github.com/reasonr-lang/reasonr-clickhouse/src": 81.6
+    "github.com/reasonr-lang/reasonr-clickhouse/src": 81.7
   },
   "tests": 6
 }
