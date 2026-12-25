@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-compiler",
-  "commit": "0327783a60b5ef62e8d117f42d5c86685eba1f12",
+  "commit": "da76ac26ce290656c7d8a7c9a9bc826eb5e57f24",
   "coverage": 80.3,
   "target": 80,
   "packages": {
