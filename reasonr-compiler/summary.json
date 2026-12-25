@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-compiler",
-  "commit": "242a162565cc3ee2d48062fefb123fb1dff22cf5",
+  "commit": "670fa8020a825fb484a13090ef20bb9e0bfacaf7",
   "coverage": 80.3,
   "target": 80,
   "packages": {
@@ -11,7 +11,7 @@
     "github.com/reasonr-lang/reasonr-compiler/internal/apidoc": 60.4,
     "github.com/reasonr-lang/reasonr-compiler/internal/ast": 94,
     "github.com/reasonr-lang/reasonr-compiler/internal/check": 92.1,
-    "github.com/reasonr-lang/reasonr-compiler/internal/cli": 59.1,
+    "github.com/reasonr-lang/reasonr-compiler/internal/cli": 59.2,
     "github.com/reasonr-lang/reasonr-compiler/internal/codec": 51.9,
     "github.com/reasonr-lang/reasonr-compiler/internal/codegen": 78.6,
     "github.com/reasonr-lang/reasonr-compiler/internal/compat": 92.2,
@@ -58,5 +58,5 @@
     "github.com/reasonr-lang/reasonr-compiler/internal/uiview": 90.7,
     "github.com/reasonr-lang/reasonr-compiler/internal/wanttest": 87.2
   },
-  "tests": 264
+  "tests": 265
 }
