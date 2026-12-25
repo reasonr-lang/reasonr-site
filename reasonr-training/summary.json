@@ -1,7 +1,7 @@
 {
   "repo": "reasonr-training",
-  "commit": "0bdf028e1071c0b1f46a42d772985be507edb67b",
-  "coverage": 0,
+  "commit": "39558028d0c78fc3d7bd154b67c4a9ef31615e99",
+  "coverage": 92.2,
   "target": 80,
   "model": 92.2,
   "tests": 0
