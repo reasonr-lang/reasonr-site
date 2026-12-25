@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-compiler",
-  "commit": "a0d75dc800011a38a58fda5da9a7812e85e29b1d",
+  "commit": "242a162565cc3ee2d48062fefb123fb1dff22cf5",
   "coverage": 80.3,
   "target": 80,
   "packages": {
@@ -58,5 +58,5 @@
     "github.com/reasonr-lang/reasonr-compiler/internal/uiview": 90.7,
     "github.com/reasonr-lang/reasonr-compiler/internal/wanttest": 87.2
   },
-  "tests": 262
+  "tests": 264
 }
