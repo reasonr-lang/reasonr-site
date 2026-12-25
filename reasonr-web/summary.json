@@ -1,7 +1,7 @@
 {
   "repo": "reasonr-web",
-  "commit": "3fcf643b887938ad68e5af57c2224ec38a19c500",
-  "coverage": 82.25,
+  "commit": "3f9dcf78bc672ab474f08c930e10abdc3530ad7d",
+  "coverage": 82.12,
   "target": 80,
-  "tests": 201
+  "tests": 214
 }
