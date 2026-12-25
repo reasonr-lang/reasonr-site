@@ -1,10 +1,10 @@
 {
   "repo": "reasonr-dist",
-  "commit": "76b28af5091f8d3a9f16589c2bfd24b990c762f9",
+  "commit": "51d859e1d6dd8232ed98a39a9c8f703818f0932d",
   "coverage": 0,
   "target": 80,
   "packages": {
     "github.com/reasonr-lang/reasonr-dist/cmd/reasonrd": 0
   },
-  "tests": 46
+  "tests": 48
 }
