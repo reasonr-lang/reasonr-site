@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-vault",
-  "commit": "53e9454d883d0ba94c8c25e1834db9b3257bf0fd",
+  "commit": "a5c3f04f6853388461521c1215788c75214622a4",
   "coverage": 85.3,
   "target": 80,
   "packages": {
