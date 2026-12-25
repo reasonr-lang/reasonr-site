@@ -1,7 +1,7 @@
 {
   "repo": "reasonr-mobile",
-  "commit": "dc0dbb76f601a6f49d9230fdb782c869a56c9a18",
-  "coverage": 84.02,
+  "commit": "c4b0755597c54181e24630e643b8a7db53e665f7",
+  "coverage": 83.87,
   "target": 80,
-  "tests": 51
+  "tests": 54
 }
