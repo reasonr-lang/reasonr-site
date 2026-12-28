@@ -1,7 +1,7 @@
 {
   "repo": "reasonr-engine",
-  "commit": "3a9b34a20c2ba0dab49e20182369e1bca56f5d61",
-  "coverage": 80.3,
+  "commit": "dee52a650b76a10b66cf8016f34613a310400061",
+  "coverage": 80.1,
   "target": 80,
   "packages": {
     "github.com/reasonr-lang/reasonr-engine/cmd/reasonr-build": 82.1,
@@ -9,7 +9,7 @@
     "github.com/reasonr-lang/reasonr-engine/internal/adapters/auth": 89.9,
     "github.com/reasonr-lang/reasonr-engine/internal/adapters/files": 85.1,
     "github.com/reasonr-lang/reasonr-engine/internal/adapters/http/appapi": 81,
-    "github.com/reasonr-lang/reasonr-engine/internal/adapters/http/httpapi": 80.7,
+    "github.com/reasonr-lang/reasonr-engine/internal/adapters/http/httpapi": 80.6,
     "github.com/reasonr-lang/reasonr-engine/internal/adapters/http/integration": 84,
     "github.com/reasonr-lang/reasonr-engine/internal/adapters/http/livehub": 92.5,
     "github.com/reasonr-lang/reasonr-engine/internal/adapters/http/session": 73.9,
@@ -26,7 +26,7 @@
     "github.com/reasonr-lang/reasonr-engine/internal/codecs/codecstest": 77,
     "github.com/reasonr-lang/reasonr-engine/internal/config": 88.6,
     "github.com/reasonr-lang/reasonr-engine/internal/conformance": 79.2,
-    "github.com/reasonr-lang/reasonr-engine/internal/dispatch": 75.8,
+    "github.com/reasonr-lang/reasonr-engine/internal/dispatch": 75.6,
     "github.com/reasonr-lang/reasonr-engine/internal/egress": 80.8,
     "github.com/reasonr-lang/reasonr-engine/internal/entitycache": 92.9,
     "github.com/reasonr-lang/reasonr-engine/internal/features": 89.3,
@@ -34,7 +34,7 @@
     "github.com/reasonr-lang/reasonr-engine/internal/golden": 13.9,
     "github.com/reasonr-lang/reasonr-engine/internal/host": 73.5,
     "github.com/reasonr-lang/reasonr-engine/internal/hub": 87.6,
-    "github.com/reasonr-lang/reasonr-engine/internal/kernel": 83.9,
+    "github.com/reasonr-lang/reasonr-engine/internal/kernel": 83.5,
     "github.com/reasonr-lang/reasonr-engine/internal/kindcore": 81.7,
     "github.com/reasonr-lang/reasonr-engine/internal/kindreg": 77.3,
     "github.com/reasonr-lang/reasonr-engine/internal/obs": 86.1,
@@ -52,7 +52,7 @@
     "github.com/reasonr-lang/reasonr-engine/internal/testapi": 71.2,
     "github.com/reasonr-lang/reasonr-engine/internal/testhold": 97.1,
     "github.com/reasonr-lang/reasonr-engine/internal/testmodels": 77.8,
-    "github.com/reasonr-lang/reasonr-engine/internal/testrun": 79.4,
+    "github.com/reasonr-lang/reasonr-engine/internal/testrun": 77.2,
     "github.com/reasonr-lang/reasonr-engine/internal/testrun/manual": 73,
     "github.com/reasonr-lang/reasonr-engine/internal/testwatch": 93.8,
     "github.com/reasonr-lang/reasonr-engine/internal/training": 84.4,
@@ -60,10 +60,10 @@
     "github.com/reasonr-lang/reasonr-engine/kind": 0,
     "github.com/reasonr-lang/reasonr-engine/kind/kindtest": 89.1,
     "github.com/reasonr-lang/reasonr-engine/port": 87.3,
-    "github.com/reasonr-lang/reasonr-engine/port/flags": 86.2,
-    "github.com/reasonr-lang/reasonr-engine/port/porttest": 79.7,
+    "github.com/reasonr-lang/reasonr-engine/port/flags": 74.1,
+    "github.com/reasonr-lang/reasonr-engine/port/porttest": 79.3,
     "github.com/reasonr-lang/reasonr-engine/port/registry": 62.5,
     "github.com/reasonr-lang/reasonr-engine/server": 0
   },
-  "tests": 372
+  "tests": 379
 }
