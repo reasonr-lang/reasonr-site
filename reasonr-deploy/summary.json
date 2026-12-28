@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-deploy",
-  "commit": "3d0fbf55c8b7b340a97a953af3fc9dc57113032d",
+  "commit": "c17572d68a84827b5cd44157904e2e89c25510c7",
   "coverage": 80.9,
   "target": 80,
   "packages": {
