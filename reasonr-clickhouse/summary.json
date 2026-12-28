@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-clickhouse",
-  "commit": "3a041acb6fa41ddd7262d0d2031aaff3012a6f9f",
+  "commit": "feb7e2749d0000cfc74d3a27aaf133e3df78ee0f",
   "coverage": 81.7,
   "target": 80,
   "packages": {
