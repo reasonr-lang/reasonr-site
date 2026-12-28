@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-mongodb",
-  "commit": "12427ad7889b247c7efa592f2e7dc92fe827f167",
+  "commit": "36c8c148b44e906369e3eb6bea6602648ae98163",
   "coverage": 81.3,
   "target": 80,
   "packages": {
