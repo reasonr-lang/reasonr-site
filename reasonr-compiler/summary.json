@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-compiler",
-  "commit": "ab7b785b29f31984b1ce64e918a5addc63bcd2da",
+  "commit": "cad08d84d5b739524171f33a180fd4d01906bfba",
   "coverage": 80.5,
   "target": 80,
   "packages": {
@@ -20,7 +20,7 @@
     "github.com/reasonr-lang/reasonr-compiler/internal/counters": 98.2,
     "github.com/reasonr-lang/reasonr-compiler/internal/dap": 80.3,
     "github.com/reasonr-lang/reasonr-compiler/internal/diag": 91.9,
-    "github.com/reasonr-lang/reasonr-compiler/internal/format": 88.5,
+    "github.com/reasonr-lang/reasonr-compiler/internal/format": 88.6,
     "github.com/reasonr-lang/reasonr-compiler/internal/genmodel": 81.3,
     "github.com/reasonr-lang/reasonr-compiler/internal/genmodel/cmd/genmodel": 0,
     "github.com/reasonr-lang/reasonr-compiler/internal/golden": 13.9,
