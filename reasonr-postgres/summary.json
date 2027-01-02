@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-postgres",
-  "commit": "db29643c0b39ab62c2153fdd5fa29b7412472e74",
+  "commit": "ebce42c0e24e338fc7f1c75c47aa7c2101be22ee",
   "coverage": 80.9,
   "target": 80,
   "packages": {
