@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-stateless",
-  "commit": "5eb2f297e0d55346fe703e6aab9ab3412580de85",
+  "commit": "bd931ac6d5bf68b43ca461b4e042302a09c25408",
   "coverage": 83,
   "target": 80,
   "packages": {
