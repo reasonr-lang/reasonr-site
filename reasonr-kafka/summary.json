@@ -1,6 +1,6 @@
 {
   "repo": "reasonr-kafka",
-  "commit": "732f8d5a1479fe3c2d1e8131b9301a6f957ab3b3",
+  "commit": "0b2504a73db7442f0fb620ed0688eda8d4f116a6",
   "coverage": 87.8,
   "target": 80,
   "packages": {
